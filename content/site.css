@@ -1,0 +1,23 @@
+:where(html[dark][data-better-youtube~="dark-gray-theme"]) body > ytd-app {
+  background-color: #222222 !important;
+}
+
+:where(html[dark][data-better-youtube~="dark-gray-theme"]) ytd-masthead #frosted-glass,
+:where(html[dark][data-better-youtube~="dark-gray-theme"]) ytd-masthead #background {
+  background-color: #222222cc !important;
+}
+
+:where(html[dark][data-better-youtube~="dark-gray-theme"]) ytd-masthead #background {
+  backdrop-filter: blur(48px) !important;
+}
+
+:where(html[data-better-youtube~="hide-create-button"]) #end > div:nth-child(2) > ytd-button-renderer:nth-child(1),
+:where(html[data-better-youtube~="hide-voice-search"]) #voice-search-button,
+:where(html[data-better-youtube~="hide-collapsed-sidebar"]) ytd-mini-guide-renderer.style-scope {
+  display: none !important;
+}
+
+/* Reclaim the space YouTube reserves for the hidden sidebar. */
+:where(html[data-better-youtube~="hide-collapsed-sidebar"]) ytd-app[mini-guide-visible] ytd-page-manager.ytd-app {
+  margin-left: 0 !important;
+}

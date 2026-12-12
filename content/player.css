@@ -1,0 +1,33 @@
+/* Leave room for the masthead without resizing as browser chrome retracts. */
+:where(html[data-better-youtube~="full-height-theater"]) ytd-watch-flexy[theater]:not([fullscreen]) #full-bleed-container {
+  width: 100% !important;
+  height: calc(100svh - var(--ytd-masthead-height, 56px)) !important;
+  max-height: none !important;
+}
+
+:where(html[data-better-youtube~="hide-comments"]) ytd-watch-flexy #comments,
+:where(html[data-better-youtube~="hide-recommendations"]) ytd-watch-flexy #related {
+  display: none !important;
+}
+
+/* The regular player's Ambient mode canvas spills into the sidebar. */
+:where(html[data-better-youtube~="hide-recommendations"]) ytd-watch-flexy:not([theater], [fullscreen]) #player > #cinematics-container {
+  display: none !important;
+}
+
+/* Only collapse the sidebar when it has no playlist, chat, or open panel. */
+:where(html[data-better-youtube~="hide-recommendations"]) ytd-watch-flexy[is-two-columns_]:not([fullscreen]) #columns:not(:has(
+  > #secondary #playlist:not([hidden]),
+  > #secondary #chat:not([hidden]),
+  > #secondary ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"],
+  > #secondary #persistent-panel-container > :not([hidden]),
+  > #secondary #donation-shelf > :not([hidden])
+)) {
+  & > #secondary {
+    display: none !important;
+  }
+
+  & > #primary {
+    max-width: none !important;
+  }
+}

@@ -1,0 +1,7 @@
+:where(html[data-better-youtube~="hide-misc-content"]) ytd-rich-section-renderer {
+  display: none !important;
+}
+
+:where(html[data-better-youtube~="five-column-grid"]) ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 5 !important;
+}
