@@ -1,0 +1,68 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+const read = (relative) => readFileSync(new URL(`../${relative}`, import.meta.url), "utf8");
+const popupHtml = read("popup/index.html");
+const popupJs = read("popup/settings.js");
+const contentJs = read("content/settings.js");
+const manifest = JSON.parse(read("manifest.json"));
+
+const switchTags = popupHtml.match(/<input\b[^>]*>/g) ?? [];
+const attr = (tag, name) => tag.match(new RegExp(`${name}="([^"]+)"`))?.[1];
+const popupIds = switchTags.map((tag) => attr(tag, "id"));
+const contentKeys = contentJs
+  .match(/const settingKeys = \[([^\]]+)\]/s)[1]
+  .match(/"([^"]+)"/g)
+  .map((key) => JSON.parse(key));
+
+test("popup switches and content setting keys stay in sync", () => {
+  assert.deepEqual(popupIds, contentKeys);
+});
+
+test("every switch is labelled for assistive tech", () => {
+  assert.ok(switchTags.length > 0);
+  for (const tag of switchTags) {
+    assert.equal(attr(tag, "role"), "switch", tag);
+    const descriptionId = attr(tag, "aria-describedby");
+    assert.ok(descriptionId, `missing aria-describedby: ${tag}`);
+    assert.ok(popupHtml.includes(`id="${descriptionId}"`), `missing description: ${descriptionId}`);
+  }
+});
+
+test("setting groups use fieldset and legend", () => {
+  const fieldsets = popupHtml.match(/<fieldset\b/g) ?? [];
+  const legends = popupHtml.match(/<legend>/g) ?? [];
+  assert.ok(fieldsets.length > 0);
+  assert.equal(fieldsets.length, legends.length);
+});
+
+test("popup version comes from the manifest, not hardcoded HTML", () => {
+  assert.doesNotMatch(popupHtml, /id="ext-version">v/);
+  assert.ok(popupJs.includes("getManifest().version"));
+});
+
+test("manifest references existing files", () => {
+  const files = [
+    ...Object.values(manifest.icons),
+    ...Object.values(manifest.action.default_icon),
+    manifest.action.default_popup,
+    ...manifest.content_scripts.flatMap((script) => [...(script.css ?? []), ...(script.js ?? [])]),
+  ];
+  for (const file of files) {
+    assert.ok(existsSync(fileURLToPath(new URL(`../${file}`, import.meta.url))), `missing file: ${file}`);
+  }
+});
+
+test("manifest has a stable Firefox add-on id", () => {
+  const gecko = manifest.browser_specific_settings?.gecko;
+  assert.ok(gecko?.id, "browser_specific_settings.gecko.id is missing");
+  // Firefox only accepts a braced GUID or an email-like id here.
+  // A bare UUID makes Firefox reject the manifest as invalid.
+  assert.match(
+    gecko.id,
+    /^(\{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\}|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+)$/,
+  );
+  assert.ok(gecko.strict_min_version, "strict_min_version is missing");
+});
