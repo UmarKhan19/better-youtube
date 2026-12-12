@@ -96,3 +96,14 @@ test("hover background eases from the :enabled rules it is built on", () => {
   assert.match(labelBlock, /transition:[^;]*background-color var\(--duration-quick\) var\(--ease-smooth-out\)/);
   assert.match(buttonBlock, /transition:[^;]*background-color var\(--duration-quick\) var\(--ease-smooth-out\)/);
 });
+
+test("reduced-motion guard disables every popup transition", () => {
+  const start = popupCss.indexOf("@media (prefers-reduced-motion: reduce)");
+  assert.ok(start >= 0, "missing reduced-motion block");
+  const block = popupCss.slice(start, popupCss.indexOf("@media (forced-colors: active)", start));
+  for (const selector of [".setting-container > label", ".setting-container input", ".setting-container input::after", "#footer button"]) {
+    assert.ok(block.includes(selector), `reduced-motion block missing ${selector}`);
+  }
+  assert.ok(block.includes("transition: none !important"));
+  assert.ok(block.includes("transform: none"));
+});

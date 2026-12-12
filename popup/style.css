@@ -206,8 +206,11 @@ hr {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .setting-container input::after {
-    transition: none;
+  .setting-container > label,
+  .setting-container input,
+  .setting-container input::after,
+  #footer button {
+    transition: none !important;
   }
 
   #footer button:enabled:active {
