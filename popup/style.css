@@ -16,7 +16,9 @@
   --ext-padding-y: 16px;
   --ext-font-family: system-ui, sans-serif;
   --ext-width: 432px;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-quick: 150ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --scale-medium: 0.97;
 }
 
 @media (prefers-color-scheme: light) {
@@ -139,7 +141,7 @@ hr {
   padding-block: 5px;
   padding-inline: 8px;
   border-radius: var(--ext-border-radius);
-  transition: background-color 140ms ease;
+  transition: background-color var(--duration-quick) var(--ease-smooth-out);
 }
 
 .setting-name {
@@ -170,7 +172,7 @@ hr {
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out);
 }
 
 .setting-container input::after {
@@ -181,7 +183,7 @@ hr {
   margin: 2px;
   border-radius: 50%;
   background-color: var(--ext-knob-color);
-  transition: transform 180ms var(--ease-out), background-color 160ms ease;
+  transition: transform var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick) var(--ease-smooth-out);
 }
 
 .setting-container input:checked {
@@ -261,7 +263,7 @@ hr {
   color: inherit;
   font: inherit;
   text-align: end;
-  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+  transition: transform var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick) var(--ease-smooth-out);
 }
 
 #reset-settings.is-confirming {
@@ -302,7 +304,7 @@ hr {
 }
 
 #footer button:enabled:active {
-  transform: scale(0.97);
+  transform: scale(var(--scale-medium));
 }
 
 @media (any-pointer: coarse) {

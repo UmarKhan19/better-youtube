@@ -5,6 +5,7 @@ import test from "node:test";
 
 const read = (relative) => readFileSync(new URL(`../${relative}`, import.meta.url), "utf8");
 const popupHtml = read("popup/index.html");
+const popupCss = read("popup/style.css");
 const popupJs = read("popup/settings.js");
 const contentJs = read("content/settings.js");
 const manifest = JSON.parse(read("manifest.json"));
@@ -65,4 +66,19 @@ test("manifest has a stable Firefox add-on id", () => {
     /^(\{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\}|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+)$/,
   );
   assert.ok(gecko.strict_min_version, "strict_min_version is missing");
+});
+
+test("popup transitions use shared motion tokens, not hardcoded values", () => {
+  assert.match(popupCss, /--duration-quick:\s*150ms;/);
+  assert.match(popupCss, /--ease-smooth-out:\s*cubic-bezier\(0\.22, 1, 0\.36, 1\);/);
+  assert.match(popupCss, /--scale-medium:\s*0\.97;/);
+  assert.doesNotMatch(popupCss, /var\(--ease-out\)/);
+  const declarations = (popupCss.match(/transition:[^;]+;/g) ?? []).filter((d) => !d.includes("none"));
+  assert.ok(declarations.length >= 4, "expected animated transitions in popup CSS");
+  for (const declaration of declarations) {
+    assert.match(declaration, /var\(--duration-quick\)/, declaration);
+    assert.match(declaration, /var\(--ease-smooth-out\)/, declaration);
+    assert.doesNotMatch(declaration, /\d+ms/, declaration);
+    assert.doesNotMatch(declaration, /(?<![-\w])ease(?![-\w])/, declaration);
+  }
 });
