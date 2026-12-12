@@ -261,6 +261,25 @@ body:not(.is-ready) .setting-container input::after {
   font-variant-numeric: tabular-nums;
 }
 
+#active-features [hidden] {
+  display: none !important;
+}
+
+/* Reserve both digit slots (10 switches is the maximum) so the words after
+   the count start at the same x at 9 and 10. With tabular-nums every digit
+   is one "0" wide, and right-aligning keeps the gap before the word fixed. */
+#active-count {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+}
+
+/* Singular "feature" keeps the plural "s" slot (invisibly) so "active"
+   does not jump when the count crosses 1 <-> 2. */
+#active-features.is-singular #active-plural-s {
+  visibility: hidden;
+}
+
 #footer button {
   justify-self: end;
   min-inline-size: 0;

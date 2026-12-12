@@ -98,7 +98,11 @@
   <hr>
 
   <footer id="footer">
-    <output id="active-features">Loading settings…</output>
+    <output id="active-features">
+      <span id="active-count" hidden></span>
+      <span id="active-phrase" hidden>feature<span id="active-plural-s">s</span> active</span>
+      <span id="active-loading">Loading settings…</span>
+    </output>
     <button type="reset" id="reset-settings" form="settings" disabled>Reset</button>
     <p id="settings-feedback" data-load-error="Could not load settings.">
       <span id="settings-saved" aria-hidden="true"></span>

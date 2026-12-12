@@ -108,6 +108,17 @@ test("reduced-motion guard disables every popup transition", () => {
   assert.ok(block.includes("transform: none"));
 });
 
+test("active count reserves its full width so the footer text does not jump", () => {
+  // Two digit slots for the 10-switch maximum: "features active" starts at
+  // the same x at 9 and at 10, and the invisible plural "s" holds "active"
+  // in place at 1.
+  assert.match(popupCss, /#active-count \{[^}]*min-width:\s*2ch;/s);
+  assert.match(popupCss, /#active-features\.is-singular #active-plural-s \{[^}]*visibility:\s*hidden;/);
+  assert.ok(popupHtml.includes('id="active-count"'));
+  assert.ok(popupHtml.includes('id="active-plural-s"'));
+  assert.ok(popupJs.includes('classList.toggle("is-singular", count === 1)'));
+});
+
 test("initial switch states are applied without animating", () => {
   assert.match(popupCss, /body:not\(\.is-ready\)[^{]*\{[^}]*transition:\s*none;/);
   assert.ok(popupJs.includes('classList.remove("is-ready")'));

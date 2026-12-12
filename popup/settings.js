@@ -1,5 +1,8 @@
 const form = document.getElementById("settings");
 const activeFeatures = document.getElementById("active-features");
+const activeCount = document.getElementById("active-count");
+const activePhrase = document.getElementById("active-phrase");
+const activeLoading = document.getElementById("active-loading");
 const settingsError = document.getElementById("settings-error");
 const settingsSaved = document.getElementById("settings-saved");
 const retryButton = document.getElementById("retry-load");
@@ -35,9 +38,26 @@ function setActiveBadge(count) {
 
 function updateActiveFeatures() {
   const count = switches.filter((input) => input.checked).length;
-  const label = count === 1 ? "feature" : "features";
-  activeFeatures.value = `${count} ${label} active`;
+  activeCount.textContent = count;
+  activeCount.hidden = false;
+  activePhrase.hidden = false;
+  activeLoading.hidden = true;
+  // is-singular hides the plural "s" without removing its slot (see style.css),
+  // so "active" stays put when the count crosses 1 <-> 2.
+  activeFeatures.classList.toggle("is-singular", count === 1);
   setActiveBadge(count);
+}
+
+function showLoadingActiveFeatures() {
+  activeCount.hidden = true;
+  activePhrase.hidden = true;
+  activeLoading.hidden = false;
+}
+
+function clearActiveFeatures() {
+  activeCount.hidden = true;
+  activePhrase.hidden = true;
+  activeLoading.hidden = true;
 }
 
 function savedChecked(input) {
@@ -70,7 +90,7 @@ async function loadSettings(focusFirst = false) {
     enableSwitchTransitions();
     if (focusFirst) switches[0]?.focus();
   } catch (error) {
-    activeFeatures.value = "";
+    clearActiveFeatures();
     setActiveBadge(0);
     reportStorageError("load", error);
     enableSwitchTransitions();
@@ -143,7 +163,7 @@ retryButton.addEventListener("click", () => {
   retryButton.hidden = true;
   settingsError.textContent = "";
   settingsSaved.textContent = "";
-  activeFeatures.value = "Loading settings…";
+  showLoadingActiveFeatures();
   for (const control of controls) control.disabled = true;
   disarmReset();
   loadSettings(true);
