@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Better YouTube settings</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="settings.js" defer></script>
+</head>
+
+<body>
+  <main>
+    <header id="header">
+      <div id="icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16">
+          <path fill="white" d="M4 2.5v11L13 8z" />
+        </svg>
+      </div>
+      <div id="title">
+        <h1>Better YouTube</h1>
+        <span id="ext-version"></span>
+      </div>
+    </header>
+
+    <hr>
+
+    <form id="settings">
+      <fieldset class="setting-container">
+        <legend>Watch Page</legend>
+        <label for="full-height-theater">
+          <input type="checkbox" id="full-height-theater" role="switch" aria-describedby="desc-full-height-theater" disabled />
+          <span class="setting-name">Full-height theater</span>
+          <span class="setting-description" id="desc-full-height-theater">Player fills the full height of the window in theater mode.</span>
+        </label>
+        <label for="auto-theater-mode">
+          <input type="checkbox" id="auto-theater-mode" role="switch" aria-describedby="desc-auto-theater-mode" disabled />
+          <span class="setting-name">Auto theater mode</span>
+          <span class="setting-description" id="desc-auto-theater-mode">Watch pages open in theater mode automatically.</span>
+        </label>
+        <label for="hide-comments">
+          <input type="checkbox" id="hide-comments" role="switch" aria-describedby="desc-hide-comments" disabled />
+          <span class="setting-name">Hide comments</span>
+          <span class="setting-description" id="desc-hide-comments">Removes the comments section below the video.</span>
+        </label>
+        <label for="hide-recommendations">
+          <input type="checkbox" id="hide-recommendations" role="switch" aria-describedby="desc-hide-recommendations" disabled />
+          <span class="setting-name">Hide recommendations</span>
+          <span class="setting-description" id="desc-hide-recommendations">Hides the up-next sidebar so the player gets full width. Playlists and open panels stay visible.</span>
+        </label>
+      </fieldset>
+
+      <hr>
+
+      <fieldset class="setting-container">
+        <legend>Feed</legend>
+        <label for="hide-misc-content">
+          <input type="checkbox" id="hide-misc-content" role="switch" aria-describedby="desc-hide-misc-content" disabled />
+          <span class="setting-name">Hide misc. content</span>
+          <span class="setting-description" id="desc-hide-misc-content">Hides extra home rows such as Shorts shelves.</span>
+        </label>
+        <label for="five-column-grid">
+          <input type="checkbox" id="five-column-grid" role="switch" aria-describedby="desc-five-column-grid" disabled />
+          <span class="setting-name">Five videos per row</span>
+          <span class="setting-description" id="desc-five-column-grid">Shows five videos per row on the home feed.</span>
+        </label>
+      </fieldset>
+
+      <hr>
+
+      <fieldset class="setting-container">
+        <legend>Appearance</legend>
+        <label for="dark-gray-theme">
+          <input type="checkbox" id="dark-gray-theme" role="switch" aria-describedby="desc-dark-gray-theme" disabled />
+          <span class="setting-name">Gray background in dark mode</span>
+          <span class="setting-description" id="desc-dark-gray-theme">Uses dark gray instead of pure black on dark mode.</span>
+        </label>
+        <label for="hide-create-button">
+          <input type="checkbox" id="hide-create-button" role="switch" aria-describedby="desc-hide-create-button" disabled />
+          <span class="setting-name">Hide Create button</span>
+          <span class="setting-description" id="desc-hide-create-button">Hides the Create button in the top bar.</span>
+        </label>
+        <label for="hide-voice-search">
+          <input type="checkbox" id="hide-voice-search" role="switch" aria-describedby="desc-hide-voice-search" disabled />
+          <span class="setting-name">Hide voice search</span>
+          <span class="setting-description" id="desc-hide-voice-search">Hides voice search in the top bar.</span>
+        </label>
+        <label for="hide-collapsed-sidebar">
+          <input type="checkbox" id="hide-collapsed-sidebar" role="switch" aria-describedby="desc-hide-collapsed-sidebar" disabled />
+          <span class="setting-name">Hide collapsed sidebar</span>
+          <span class="setting-description" id="desc-hide-collapsed-sidebar">Hides the mini sidebar when it is collapsed.</span>
+        </label>
+      </fieldset>
+    </form>
+  </main>
+
+  <hr>
+
+  <footer id="footer">
+    <output id="active-features">Loading settings…</output>
+    <button type="reset" id="reset-settings" form="settings" disabled>Reset</button>
+    <p id="settings-feedback" data-load-error="Could not load settings.">
+      <span id="settings-saved" aria-hidden="true"></span>
+      <span id="settings-error" role="status"></span>
+      <button type="button" id="retry-load" hidden>Retry</button>
+    </p>
+  </footer>
+</body>
+
+</html>

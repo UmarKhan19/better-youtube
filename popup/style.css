@@ -1,0 +1,368 @@
+:root {
+  --ext-primary-color: #FF0033;
+  --ext-secondary-color: #171717;
+  --ext-text-color: #eeeeee;
+  --ext-text-secondary-color: #999999;
+  --ext-hover-color: #222222;
+  --ext-press-color: #2e2e2e;
+  --ext-focus-color: #ff899e;
+  --ext-border-color: #333333;
+  --ext-control-border-color: #505050;
+  --ext-switch-off-background: #3d3d3d;
+  --ext-switch-off-border: #5c5c5c;
+  --ext-knob-color: #f2f2f2;
+  --ext-border-radius: 8px;
+  --ext-padding-x: 16px;
+  --ext-padding-y: 16px;
+  --ext-font-family: system-ui, sans-serif;
+  --ext-width: 432px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --ext-secondary-color: #f6f6f6;
+    --ext-text-color: #161616;
+    --ext-text-secondary-color: #595959;
+    --ext-hover-color: #ececec;
+    --ext-press-color: #e0e0e0;
+    --ext-focus-color: #b3002b;
+    --ext-border-color: #d9d9d9;
+    --ext-control-border-color: #b5b5b5;
+    --ext-switch-off-background: #c8c8c8;
+    --ext-switch-off-border: #9a9a9a;
+    --ext-knob-color: #ffffff;
+  }
+}
+
+body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: var(--ext-width);
+  max-width: 100%;
+  height: 600px;
+  margin: 0 auto;
+  background-color: var(--ext-secondary-color);
+  color: var(--ext-text-color);
+  border-radius: var(--ext-border-radius);
+  padding: var(--ext-padding-y) var(--ext-padding-x);
+  font-family: var(--ext-font-family);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#settings {
+  flex: 1 1 auto;
+  min-height: 0;
+  /* Negative margin matches the labels' inset hover background, so rows
+     stay inside the scrollport instead of overflowing it horizontally. */
+  margin-inline: -8px;
+  padding-inline: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--ext-control-border-color) transparent;
+}
+
+#icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  background-color: var(--ext-primary-color);
+  border-radius: var(--ext-border-radius);
+}
+
+#title > span {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ext-text-secondary-color);
+}
+
+#title > h1 {
+  margin: 0 0 2px;
+  font-weight: 650;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+#header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-block-end: 12px;
+}
+
+hr {
+  flex-shrink: 0;
+  margin: 12px 0;
+  border: none;
+  height: 1px;
+  background-color: var(--ext-border-color);
+}
+
+.setting-container {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.setting-container legend {
+  width: 100%;
+  margin: 0 0 4px;
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ext-text-secondary-color);
+  text-transform: uppercase;
+}
+
+.setting-container > label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 10px;
+  margin-inline: -8px;
+  padding-block: 5px;
+  padding-inline: 8px;
+  border-radius: var(--ext-border-radius);
+  transition: background-color 140ms ease;
+}
+
+.setting-name {
+  grid-area: 1 / 1;
+  font-size: 1rem;
+  line-height: 1.375;
+}
+
+.setting-description {
+  grid-area: 2 / 1;
+  margin-top: 1px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--ext-text-secondary-color);
+}
+
+.setting-container input {
+  box-sizing: border-box;
+  grid-area: 1 / 2;
+  align-self: start;
+  inline-size: 38px;
+  block-size: 22px;
+  margin: 3px 0 0;
+  border: 1px solid var(--ext-switch-off-border);
+  border-radius: 999px;
+  background-color: var(--ext-switch-off-background);
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.setting-container input::after {
+  content: "";
+  display: block;
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 2px;
+  border-radius: 50%;
+  background-color: var(--ext-knob-color);
+  transition: transform 180ms var(--ease-out), background-color 160ms ease;
+}
+
+.setting-container input:checked {
+  border-color: var(--ext-primary-color);
+  background-color: var(--ext-primary-color);
+}
+
+.setting-container input:checked::after {
+  transform: translateX(16px);
+  background-color: #ffffff;
+}
+
+.setting-container input:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.setting-container input:disabled ~ .setting-name {
+  color: var(--ext-text-secondary-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .setting-container input::after {
+    transition: none;
+  }
+
+  #footer button:enabled:active {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .setting-container input {
+    border-color: ButtonText;
+    background-color: Canvas;
+  }
+
+  .setting-container input::after {
+    background-color: ButtonText;
+  }
+
+  .setting-container input:checked {
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+
+  .setting-container input:checked::after {
+    background-color: HighlightText;
+  }
+}
+
+#footer {
+  --reset-padding-block: 5px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(45%);
+  align-items: start;
+  flex-shrink: 0;
+  gap: 4px 8px;
+  color: var(--ext-text-secondary-color);
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+#active-features {
+  padding-block-start: calc(var(--reset-padding-block) + 1px);
+  font-variant-numeric: tabular-nums;
+}
+
+#footer button {
+  justify-self: end;
+  min-inline-size: 0;
+  padding-block: var(--reset-padding-block);
+  padding-inline: 8px;
+  border: 1px solid var(--ext-control-border-color);
+  border-radius: var(--ext-border-radius);
+  background: var(--ext-secondary-color);
+  color: inherit;
+  font: inherit;
+  text-align: end;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+
+#reset-settings.is-confirming {
+  border-color: var(--ext-focus-color);
+  color: var(--ext-focus-color);
+}
+
+.setting-container > label,
+#footer button {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.setting-container > label:has(:enabled) {
+  cursor: pointer;
+}
+
+#footer button:enabled {
+  color: var(--ext-text-color);
+  cursor: pointer;
+}
+
+#reset-settings.is-confirming:enabled {
+  color: var(--ext-focus-color);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .setting-container > label:has(:enabled):hover,
+  #footer button:enabled:hover {
+    background-color: var(--ext-hover-color);
+  }
+}
+
+.setting-container > label:has(:enabled):active,
+#footer button:enabled:active {
+  background-color: var(--ext-press-color);
+}
+
+#footer button:enabled:active {
+  transform: scale(0.97);
+}
+
+@media (any-pointer: coarse) {
+  .setting-container > label {
+    box-sizing: border-box;
+    min-block-size: 44px;
+    padding-block: 10px;
+    align-content: center;
+  }
+
+  #footer {
+    --reset-padding-block: 13px;
+  }
+
+  #footer button {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+.setting-container input:focus-visible {
+  outline: none;
+}
+
+/* Labels sit flush with the scrollport edges, so an outside outline would
+   be clipped on the left and right. An inset ring stays inside the row. */
+.setting-container > label:has(:focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--ext-focus-color);
+}
+
+#footer button:focus-visible {
+  outline: 2px solid var(--ext-focus-color);
+  outline-offset: 2px;
+}
+
+#settings-feedback {
+  grid-column: 1 / -1;
+  display: grid;
+  margin: 0;
+  color: var(--ext-focus-color);
+}
+
+#settings-feedback::before,
+#settings-saved,
+#settings-error {
+  grid-area: 1 / 1;
+}
+
+#settings-feedback::before {
+  content: attr(data-load-error);
+  visibility: hidden;
+}
+
+#settings-saved {
+  color: var(--ext-text-secondary-color);
+}
+
+#footer #retry-load {
+  grid-area: 2 / 1;
+  justify-self: start;
+  margin-top: 6px;
+  text-align: start;
+}
