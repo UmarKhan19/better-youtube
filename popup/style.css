@@ -263,7 +263,7 @@ hr {
   color: inherit;
   font: inherit;
   text-align: end;
-  transition: transform var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick) var(--ease-smooth-out);
+  transition: transform var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
 
 #reset-settings.is-confirming {
@@ -280,11 +280,13 @@ hr {
 
 .setting-container > label:has(:enabled) {
   cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-smooth-out);
 }
 
 #footer button:enabled {
   color: var(--ext-text-color);
   cursor: pointer;
+  transition: transform var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
 }
 
 #reset-settings.is-confirming:enabled {

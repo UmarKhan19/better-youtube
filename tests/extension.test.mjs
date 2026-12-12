@@ -82,3 +82,17 @@ test("popup transitions use shared motion tokens, not hardcoded values", () => {
     assert.doesNotMatch(declaration, /(?<![-\w])ease(?![-\w])/, declaration);
   }
 });
+
+test("footer button transition covers its confirming state colours", () => {
+  const block = [...popupCss.matchAll(/#footer button \{([^}]+)\}/g)].map((m) => m[1]).find((b) => b.includes("transform var")) ?? "";
+  assert.match(block, /border-color var\(--duration-quick\)/);
+  assert.match(block, /color var\(--duration-quick\)/);
+  assert.ok(popupCss.includes("scale(var(--scale-medium))"));
+});
+
+test("hover background eases from the :enabled rules it is built on", () => {
+  const labelBlock = popupCss.match(/\.setting-container > label:has\(:enabled\) \{([^}]+)\}/)?.[1] ?? "";
+  const buttonBlock = popupCss.match(/#footer button:enabled \{([^}]+)\}/)?.[1] ?? "";
+  assert.match(labelBlock, /transition:[^;]*background-color var\(--duration-quick\) var\(--ease-smooth-out\)/);
+  assert.match(buttonBlock, /transition:[^;]*background-color var\(--duration-quick\) var\(--ease-smooth-out\)/);
+});
