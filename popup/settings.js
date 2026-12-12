@@ -53,18 +53,27 @@ function reportStorageError(action, error) {
   console.error(message, error);
 }
 
+function enableSwitchTransitions() {
+  // Flush styles so initial checked states settle before transitions turn on.
+  void document.body.offsetWidth;
+  document.body.classList.add("is-ready");
+}
+
 async function loadSettings(focusFirst = false) {
+  document.body.classList.remove("is-ready");
   try {
     savedSettings = await storage.get(settingKeys);
     for (const input of switches) input.checked = savedChecked(input);
     updateActiveFeatures();
     for (const control of controls) control.disabled = false;
     retryButton.hidden = true;
+    enableSwitchTransitions();
     if (focusFirst) switches[0]?.focus();
   } catch (error) {
     activeFeatures.value = "";
     setActiveBadge(0);
     reportStorageError("load", error);
+    enableSwitchTransitions();
   }
 }
 

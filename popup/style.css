@@ -205,6 +205,12 @@ hr {
   color: var(--ext-text-secondary-color);
 }
 
+/* Suppress knob travel until saved states are applied and flushed (see settings.js is-ready). */
+body:not(.is-ready) .setting-container input,
+body:not(.is-ready) .setting-container input::after {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .setting-container > label,
   .setting-container input,

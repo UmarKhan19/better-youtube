@@ -107,3 +107,10 @@ test("reduced-motion guard disables every popup transition", () => {
   assert.ok(block.includes("transition: none !important"));
   assert.ok(block.includes("transform: none"));
 });
+
+test("initial switch states are applied without animating", () => {
+  assert.match(popupCss, /body:not\(\.is-ready\)[^{]*\{[^}]*transition:\s*none;/);
+  assert.ok(popupJs.includes('classList.remove("is-ready")'));
+  assert.ok(popupJs.includes("void document.body.offsetWidth"));
+  assert.ok(popupJs.includes('classList.add("is-ready")'));
+});
