@@ -87,6 +87,14 @@ Regenerate the icons after changing the mark in `tools/generate-icons.py`. The s
 python3 tools/generate-icons.py
 ```
 
+Build the upload ZIP for the add-on stores with:
+
+```sh
+tools/build-zip.sh
+```
+
+The script reads the version from `manifest.json` and writes `dist/better-youtube-v<version>.zip`, with `manifest.json` at the ZIP root as AMO and the Chrome Web Store expect. It packs only `manifest.json`, `content/`, `icons/`, and `popup/`; tests, tools, and media stay out.
+
 The popup reads its setting keys from the checkbox IDs in `popup/index.html`. Content scripts cannot read the popup DOM, so `content/settings.js` keeps its own list. To add a setting, add the checkbox to the popup, add the key to `settingKeys`, and wire it up in the content script or a stylesheet. The tests fail if the two lists drift apart.
 
 ## Feedback
