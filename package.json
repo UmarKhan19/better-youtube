@@ -1,0 +1,22 @@
+{
+  "name": "better-youtube",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A browser extension that hides parts of YouTube you would rather not see.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UmarKhan19/better-youtube.git"
+  },
+  "scripts": {
+    "test": "node --test tests/extension.test.mjs",
+    "lint": "web-ext lint --ignore-files=tools/build-zip.sh",
+    "build": "tools/build-zip.sh"
+  },
+  "devDependencies": {
+    "web-ext": "^10.10.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -9,6 +9,8 @@ Better YouTube hides comments, the up-next sidebar, Shorts shelves, and other pa
 - Five videos per row on the home feed, with extra rows such as Shorts shelves hidden.
 - Chrome and Firefox. Firefox needs version 109 or newer.
 
+[![CI](https://github.com/UmarKhan19/better-youtube/actions/workflows/ci.yml/badge.svg)](https://github.com/UmarKhan19/better-youtube/actions/workflows/ci.yml)
+
 <p align="center">
   <img src="media/popup.png" alt="The Better YouTube popup, with switches grouped under Watch page, Feed, and Appearance" width="432">
 </p>
@@ -72,14 +74,21 @@ Auto theater mode is the only part that clicks anything. It waits for the player
 
 ## Development
 
-Run the tests and the manifest lint from the repo root.
+Install the dev tools once:
 
 ```sh
-node --test tests/extension.test.mjs
-npx web-ext lint
+npm ci
 ```
 
-Run the lint before loading the add-on in Firefox or Zen. A bad manifest there fails with a generic "Extension is invalid" error, and the lint names the actual problem.
+Run the tests, the manifest lint, and the store build from the repo root:
+
+```sh
+npm test
+npm run lint
+npm run build
+```
+
+`npm test` runs the Node test suite. `npm run lint` runs `web-ext lint`; run it before loading the add-on in Firefox or Zen, because a bad manifest there fails with a generic "Extension is invalid" error and the lint names the actual problem.
 
 Regenerate the icons after changing the mark in `tools/generate-icons.py`. The script needs Pillow.
 
@@ -87,13 +96,7 @@ Regenerate the icons after changing the mark in `tools/generate-icons.py`. The s
 python3 tools/generate-icons.py
 ```
 
-Build the upload ZIP for the add-on stores with:
-
-```sh
-tools/build-zip.sh
-```
-
-The script reads the version from `manifest.json` and writes `dist/better-youtube-v<version>.zip`, with `manifest.json` at the ZIP root as AMO and the Chrome Web Store expect. It packs only `manifest.json`, `content/`, `icons/`, and `popup/`; tests, tools, and media stay out.
+`npm run build` runs `tools/build-zip.sh`. The script reads the version from `manifest.json` and writes `dist/better-youtube-v<version>.zip`, with `manifest.json` at the ZIP root as AMO and the Chrome Web Store expect. It packs only `manifest.json`, `content/`, `icons/`, and `popup/`; tests, tools, and media stay out.
 
 The popup reads its setting keys from the checkbox IDs in `popup/index.html`. Content scripts cannot read the popup DOM, so `content/settings.js` keeps its own list. To add a setting, add the checkbox to the popup, add the key to `settingKeys`, and wire it up in the content script or a stylesheet. The tests fail if the two lists drift apart.
 
