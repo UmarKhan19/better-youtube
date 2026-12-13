@@ -1,0 +1,49 @@
+name: Feature request
+description: Suggest a new hide toggle, a better default, or another small improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Better YouTube stays small. The best requests hide one more thing on YouTube or make an existing switch work better.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: What part of YouTube is still noisy or in the way?
+      placeholder: The Explore link in the sidebar takes space I never use.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What should the extension do?
+      description: Describe the behavior you want. A rough selector or screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you tried
+      description: Other extensions, custom CSS, or settings that almost work.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      description: Which browser and version do you use?
+      placeholder: Firefox 134
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or mockups
+      description: Drag images here if they help explain the request.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the existing issues and did not find this request.
+          required: true
+        - label: This can be done with the current `storage` permission and no network requests.
+          required: false

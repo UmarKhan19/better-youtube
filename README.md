@@ -97,9 +97,15 @@ The script reads the version from `manifest.json` and writes `dist/better-youtub
 
 The popup reads its setting keys from the checkbox IDs in `popup/index.html`. Content scripts cannot read the popup DOM, so `content/settings.js` keeps its own list. To add a setting, add the checkbox to the popup, add the key to `settingKeys`, and wire it up in the content script or a stylesheet. The tests fail if the two lists drift apart.
 
-## Feedback
+## Contributing
 
-Found a bug, or a page element you want hidden? Open [an issue](https://github.com/UmarKhan19/better-youtube/issues). Pull requests are welcome.
+Found a bug, or a page element you want hidden? Open [an issue](https://github.com/UmarKhan19/better-youtube/issues). Pull requests are welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the checks, and the review process.
+
+Please report security issues privately as described in [SECURITY.md](SECURITY.md).
+
+## Privacy
+
+Settings stay in local extension storage. The extension makes no network requests. Read [PRIVACY.md](PRIVACY.md).
 
 Built by [UmarKhan19](https://github.com/UmarKhan19).
 

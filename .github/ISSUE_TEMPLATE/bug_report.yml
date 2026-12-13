@@ -1,0 +1,78 @@
+name: Bug report
+description: Something in the extension is broken, or a YouTube change broke a tweak.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not include personal information.
+
+        For security problems, use the private link in [SECURITY.md](https://github.com/UmarKhan19/better-youtube/blob/main/SECURITY.md) instead of a public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the page and the element that looks wrong.
+      placeholder: The comments section is still visible on a watch page after I turn on Hide comments.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: The comments section should be removed.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a watch page.
+        2. Turn on Hide comments.
+        3. Scroll past the video.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: For example Chrome 131, Firefox 134, or Zen 1.0.
+      placeholder: Chrome 131
+    validations:
+      required: true
+  - type: input
+    id: extension-version
+    attributes:
+      label: Better YouTube version
+      description: Shown in the popup footer.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Which switches were on?
+      description: List the ones that matter, or say if the page is broken with every switch off.
+      placeholder: Hide comments and Hide recommendations were on.
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here. A before and after pair helps.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console errors
+      description: Open the browser console and paste anything from Better YouTube.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the existing issues and did not find this one.
+          required: true
+        - label: I tried with other YouTube extensions turned off.
+          required: false
