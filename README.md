@@ -102,3 +102,7 @@ The popup reads its setting keys from the checkbox IDs in `popup/index.html`. Co
 Found a bug, or a page element you want hidden? Open [an issue](https://github.com/UmarKhan19/better-youtube/issues). Pull requests are welcome.
 
 Built by [UmarKhan19](https://github.com/UmarKhan19).
+
+## License
+
+[MIT](LICENSE)
