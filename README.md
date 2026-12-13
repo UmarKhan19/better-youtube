@@ -7,7 +7,7 @@ Better YouTube hides comments, the up-next sidebar, Shorts shelves, and other pa
 - `storage` is the only permission. The extension makes no network requests and has no background page.
 - Full-height theater and automatic theater mode, plus switches for comments and the up-next sidebar.
 - Five videos per row on the home feed, with extra rows such as Shorts shelves hidden.
-- Chrome and Firefox. Firefox needs version 109 or newer.
+- Chrome and Firefox. Firefox needs version 140 or newer, and Firefox for Android needs version 142 or newer.
 
 [![CI](https://github.com/UmarKhan19/better-youtube/actions/workflows/ci.yml/badge.svg)](https://github.com/UmarKhan19/better-youtube/actions/workflows/ci.yml)
 
