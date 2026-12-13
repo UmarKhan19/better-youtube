@@ -1,58 +1,88 @@
 # Better YouTube
 
-A small browser extension that tweaks the YouTube layout. It only uses the
-`storage` permission, makes no network requests, and has no background page.
+<img src="icons/icon-128.png" align="right" width="96" height="96" alt="Better YouTube icon">
 
-## Settings
+Better YouTube hides comments, the up-next sidebar, Shorts shelves, and other parts of YouTube you would rather not see. Ten switches in the popup control what changes, and each one applies without a reload.
 
-- Full-height theater and auto theater mode
-- Hide comments or recommendations on the watch page
-- Hide extra home feed rows, or show five videos per row
-- Gray background in dark mode
-- Hide the Create button, voice search, or collapsed sidebar
+- `storage` is the only permission. The extension makes no network requests and has no background page.
+- Full-height theater and automatic theater mode, plus switches for comments and the up-next sidebar.
+- Five videos per row on the home feed, with extra rows such as Shorts shelves hidden.
+- Chrome and Firefox. Firefox needs version 109 or newer.
 
-Settings apply immediately when you toggle them in the popup. The number in
-the toolbar badge shows how many features are active.
+<p align="center">
+  <img src="media/popup.png" alt="The Better YouTube popup, with switches grouped under Watch page, Feed, and Appearance" width="432">
+</p>
 
-## Install
+## Installation
 
-Chrome:
+Clone the repo or download it as a ZIP and unpack it somewhere you will find it again.
+
+```sh
+git clone https://github.com/UmarKhan19/better-youtube.git
+```
+
+### Chrome
 
 1. Open `chrome://extensions`.
 2. Turn on Developer mode.
-3. Choose Load unpacked and select this folder.
+3. Click Load unpacked and choose the repo folder.
 
-Firefox:
+### Firefox
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Choose Load Temporary Add-on.
-3. Select `manifest.json` in this folder.
+3. Select `manifest.json` in the repo folder.
 
-Temporary add-ons in Firefox are removed when you restart the browser. Use
-`about:debugging` again after a restart, or sign and install the extension
-from addons.mozilla.org.
+Firefox removes temporary add-ons when the browser restarts. Repeat these steps after a restart, or sign the add-on to keep it installed.
+
+## Usage
+
+Open YouTube and click the Better YouTube icon in the toolbar. Flip the switches you want. YouTube applies each change right away. The toolbar badge and the popup footer both count how many switches are on.
+
+The Reset button in the footer turns every switch off. It takes a second click to confirm, and cancels itself after four seconds.
+
+### Settings
+
+| Setting | What it does |
+| --- | --- |
+| Full-height theater | Fills the window height with the player in theater mode, below the top bar |
+| Auto theater mode | Opens watch pages in theater mode |
+| Hide comments | Removes the comments under the video |
+| Hide recommendations | Hides the up-next sidebar and gives the player the width back. Playlists, chat, and open panels keep the sidebar |
+| Hide misc. content | Hides extra home rows, such as Shorts shelves |
+| Five videos per row | Shows five videos per row on the home feed |
+| Gray background in dark mode | Uses `#222` instead of pure black in dark mode |
+| Hide Create button | Hides the Create button in the top bar |
+| Hide voice search | Hides voice search in the top bar |
+| Hide collapsed sidebar | Hides the mini sidebar when it is collapsed |
+
+## How it works
+
+The content script reads your saved switches and writes the active ones to a `data-better-youtube` attribute on the `<html>` element. The stylesheets in `content/` match on that attribute and hide or resize the page.
+
+Auto theater mode is the only part that clicks anything. It waits for the player controls, presses the theater button, and does not switch theater back on after you turn it off by hand.
 
 ## Development
 
-Run the checks:
+Run the tests and the manifest lint from the repo root.
 
 ```sh
 node --test tests/extension.test.mjs
 npx web-ext lint
 ```
 
-The lint step validates the manifest against the Firefox extension schema.
-Run it before loading the add-on in Firefox or Zen, because an invalid
-manifest there only shows up as a generic "Extension is invalid" error.
+Run the lint before loading the add-on in Firefox or Zen. A bad manifest there fails with a generic "Extension is invalid" error, and the lint names the actual problem.
 
-Regenerate the icons in `icons/` after changing the mark in
-`tools/generate-icons.py`:
+Regenerate the icons after changing the mark in `tools/generate-icons.py`. The script needs Pillow.
 
 ```sh
 python3 tools/generate-icons.py
 ```
 
-The popup derives its setting keys from the checkbox IDs in
-`popup/index.html`. `content/settings.js` has the same list hardcoded,
-because content scripts cannot read the popup DOM. The tests check that
-both lists match, so add new settings in both places.
+The popup reads its setting keys from the checkbox IDs in `popup/index.html`. Content scripts cannot read the popup DOM, so `content/settings.js` keeps its own list. To add a setting, add the checkbox to the popup, add the key to `settingKeys`, and wire it up in the content script or a stylesheet. The tests fail if the two lists drift apart.
+
+## Feedback
+
+Found a bug, or a page element you want hidden? Open [an issue](https://github.com/UmarKhan19/better-youtube/issues). Pull requests are welcome.
+
+Built by [UmarKhan19](https://github.com/UmarKhan19).
