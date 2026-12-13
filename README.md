@@ -13,6 +13,14 @@ Better YouTube hides comments, the up-next sidebar, Shorts shelves, and other pa
   <img src="media/popup.png" alt="The Better YouTube popup, with switches grouped under Watch page, Feed, and Appearance" width="432">
 </p>
 
+## Before and after
+
+Real YouTube pages at 1440 x 900 in Chrome. Each pair shows the same page with a setting off and on, switched live without a reload.
+
+[![Before and after: theater mode, watch page, home feed, voice search, and collapsed sidebar](media/before-after/overview.webp)](media/before-after/overview.webp)
+
+Full-size pairs are in [`media/before-after/`](media/before-after).
+
 ## Installation
 
 Clone the repo or download it as a ZIP and unpack it somewhere you will find it again.
