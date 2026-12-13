@@ -1,0 +1,5 @@
+# Every change to main needs a review from the repository owner. The
+# "Protect main" ruleset enforces this, blocks force pushes, and blocks
+# branch deletion.
+* @UmarKhan19
+/.github/ @UmarKhan19
